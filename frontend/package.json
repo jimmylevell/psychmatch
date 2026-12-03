@@ -47,6 +47,11 @@
     "development": ["last 1 chrome version", "last 1 firefox version", "last 1 safari version"]
   },
   "proxy": "http://localhost:10000/",
+  "overrides": {
+    "react-scripts": {
+      "typescript": "$typescript"
+    }
+  },
   "devDependencies": {
     "@types/jest": "^30.0.0",
     "@types/lodash": "^4.17.21",
