@@ -1,7 +1,7 @@
 ###############################################################################################
 # Psychmatch - Frontend - Base
 ###############################################################################################
-FROM node:26.8.2 as psychmatch-frontend-base
+FROM node:26.13.1 as psychmatch-frontend-base
 
 RUN mkdir -p /srv/app
 WORKDIR /srv/app
