@@ -1,7 +1,7 @@
 ###############################################################################################
 # Psychmatch backend - BASE
 ###############################################################################################
-FROM node:26.8.2 as psychmatch-backend-base
+FROM node:26.13.1 as psychmatch-backend-base
 
 RUN mkdir -p /srv/app
 WORKDIR /srv/app
