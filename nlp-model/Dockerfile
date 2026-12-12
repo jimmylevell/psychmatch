@@ -1,7 +1,7 @@
 ###############################################################################################
 # Psychmatch nlp-model - BASE
 ###############################################################################################
-FROM python:3.13.18 as psychmatch-nlp-model-base
+FROM python:3.15.1 as psychmatch-nlp-model-base
 
 RUN mkdir -p /usr/src/app
 WORKDIR /usr/src/app
