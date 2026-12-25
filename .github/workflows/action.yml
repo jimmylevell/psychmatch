@@ -43,6 +43,8 @@ jobs:
           context: ./backend
           target: psychmatch-backend-deploy
           load: true
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,mode=max,scope=backend
           tags: |
             ghcr.io/jimmylevell/psychmatch/psychmatch_backend:latest
       -
@@ -52,6 +54,11 @@ jobs:
           context: ./frontend
           target: psychmatch-frontend-deploy
           load: true
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,mode=max,scope=frontend
+          build-args: |
+            REACT_APP_AZURE_ID=${{ vars.AZURE_TENANT_ID }}
+            REACT_APP_AZURE_CLIENT_ID=${{ vars.AZURE_CLIENT_ID }}
           tags: |
             ghcr.io/jimmylevell/psychmatch/psychmatch_frontend:latest
       -
@@ -61,6 +68,8 @@ jobs:
           context: ./nlp-model
           target: psychmatch-nlp-model-deploy
           load: true
+          cache-from: type=gha,scope=nlp-model
+          cache-to: type=gha,mode=max,scope=nlp-model
           tags: |
             ghcr.io/jimmylevell/psychmatch/psychmatch_nlp_model:latest
       -
@@ -70,6 +79,7 @@ jobs:
           push: true
           context: ./backend
           target: psychmatch-backend-deploy
+          cache-from: type=gha,scope=backend
           tags: |
             ghcr.io/jimmylevell/psychmatch/psychmatch_backend:latest
       -
@@ -79,6 +89,10 @@ jobs:
           push: true
           context: ./frontend
           target: psychmatch-frontend-deploy
+          cache-from: type=gha,scope=frontend
+          build-args: |
+            REACT_APP_AZURE_ID=${{ vars.AZURE_TENANT_ID }}
+            REACT_APP_AZURE_CLIENT_ID=${{ vars.AZURE_CLIENT_ID }}
           tags: |
             ghcr.io/jimmylevell/psychmatch/psychmatch_frontend:latest
       -
@@ -88,6 +102,7 @@ jobs:
           push: true
           context: ./nlp-model
           target: psychmatch-nlp-model-deploy
+          cache-from: type=gha,scope=nlp-model
           tags: |
             ghcr.io/jimmylevell/psychmatch/psychmatch_nlp_model:latest
       -
