@@ -57,8 +57,8 @@ jobs:
           cache-from: type=gha,scope=frontend
           cache-to: type=gha,mode=max,scope=frontend
           build-args: |
-            REACT_APP_AZURE_ID=${{ vars.AZURE_TENANT_ID }}
-            REACT_APP_AZURE_CLIENT_ID=${{ vars.AZURE_CLIENT_ID }}
+            REACT_APP_AZURE_ID=${{ secrets.AZURE_TENANT_ID }}
+            REACT_APP_AZURE_CLIENT_ID=${{ secrets.AZURE_CLIENT_ID }}
           tags: |
             ghcr.io/jimmylevell/psychmatch/psychmatch_frontend:latest
       -
@@ -91,8 +91,8 @@ jobs:
           target: psychmatch-frontend-deploy
           cache-from: type=gha,scope=frontend
           build-args: |
-            REACT_APP_AZURE_ID=${{ vars.AZURE_TENANT_ID }}
-            REACT_APP_AZURE_CLIENT_ID=${{ vars.AZURE_CLIENT_ID }}
+            REACT_APP_AZURE_ID=${{ secrets.AZURE_TENANT_ID }}
+            REACT_APP_AZURE_CLIENT_ID=${{ secrets.AZURE_CLIENT_ID }}
           tags: |
             ghcr.io/jimmylevell/psychmatch/psychmatch_frontend:latest
       -
