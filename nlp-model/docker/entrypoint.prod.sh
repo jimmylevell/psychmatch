@@ -1,12 +1,8 @@
 #!/bin/bash
+set -e
 
-# Download models on first run if they don't exist
-if [ ! -d "/root/gensim-data" ] || [ ! -d "/usr/local/lib/python3.12/site-packages/en_core_web_lg" ]; then
-    echo "Downloading NLP models on first run..."
-    python -m spacy download en_core_web_lg
-    python /usr/src/app/download_model.py
-    echo "NLP models downloaded successfully"
-fi
+# The spaCy model is installed in the image. gensim and nltk download their data
+# to the user's home on first load (see load_nlp_model) and reuse it afterwards.
 
 # publish app
-python /usr/src/app/index.py
+exec python /usr/src/app/index.py

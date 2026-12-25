@@ -15,16 +15,18 @@ RUN apt-get install vim -y
 RUN apt-get install net-tools -y
 RUN apt-get install dos2unix -y
 
-RUN groupadd -r app && useradd -r -g app app
+# unprivileged runtime user; -m gives it a writable home for the gensim-data and nltk_data caches
+RUN groupadd -r app && useradd -r -m -g app app
 
 # install dependencies
 RUN pip install gensim
 RUN pip install Flask
 RUN pip install nltk
 
-# install spacy
+# install spacy and its model into site-packages at build time, as the runtime user cannot write there
 RUN pip install spacy
-# Note: Spacy model and gensim models will be downloaded on first container run
+RUN python -m spacy download en_core_web_lg
+# Note: gensim models and nltk data are downloaded to the user's home on first load
 
 ###############################################################################################
 # Psychmatch nlp-model - DEVELOPMENT
