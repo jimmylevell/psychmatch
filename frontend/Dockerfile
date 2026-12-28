@@ -1,7 +1,7 @@
 ###############################################################################################
 # Psychmatch - Frontend - Base (development)
 ###############################################################################################
-FROM node:26.15.0 as psychmatch-frontend-base
+FROM node:26.15.1 as psychmatch-frontend-base
 
 RUN mkdir -p /srv/app
 WORKDIR /srv/app
@@ -30,7 +30,7 @@ ENTRYPOINT [ "/docker/entrypoint.sh" ]
 ###############################################################################################
 # Psychmatch - Frontend - BUILD
 ###############################################################################################
-FROM node:26.15.0-slim as psychmatch-frontend-build
+FROM node:26.15.1-slim as psychmatch-frontend-build
 
 WORKDIR /srv/app
 
